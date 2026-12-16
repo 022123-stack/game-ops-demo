@@ -366,7 +366,7 @@ const $=s=>document.querySelector(s),clone=o=>JSON.parse(JSON.stringify(o)),esc=
 const paths={overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',games:'M7 7h10c3 0 4 2 5 9 0 3-2 4-4 2l-3-3H9l-3 3c-2 2-4 1-4-2 1-7 2-9 5-9z M6 11h5 M8.5 8.5v5 M16 11h.1 M19 13h.1',gate:'M3 7h18 M3 17h18 M8 4v6 M16 14v6',plans:'M3 4h6v5H3z M15 15h6v5h-6z M6 9v7h6 M12 14l2 2-2 2 M10 6h8v5',star:'m12 2 3 6.4 7 .9-5 5 1.2 7L12 18l-6.2 3.3 1.2-7-5-5 7-.9z',vault:'M3 9h18v11H3z M5 9V6l3-3h8l3 3v3 M3 13h18 M11 12h2v4h-2z',log:'M5 3h14v18H5z M8 7h8 M8 11h8 M8 15h5',users:'M16 20v-2c0-4-3-5-6-5s-6 1-6 5v2 M13 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0 M16 5q5 2 1 6 M18 14q3 1 3 5',send:'m3 10 18-7-6 18-4-8-8-3z M11 13l10-10',eagle:'M3 17 7 5l5 6 9-7-6 14-7 1z',recall:'M4 11a8 8 0 1 1 2 7 M4 4v7h7',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 7v6l3 2',launch:'m5 14 5-6q5-5 11-5 0 6-5 11l-6 5z M5 14l-2 4 4-1 M9 8H5l-2 4 M16 15v4l-4 2',box:'M3 7l9-4 9 4-9 4z M3 7v10l9 4 9-4V7 M12 11v10',pulse:'M2 13h4l3-8 5 15 3-7h5',check:'m4 12 5 5 11-11',shop:'M3 9l2-5h14l2 5 M3 9q2 4 5 0 3 4 6 0 3 4 7 0 M5 12v8h14v-8',stack:'m2 7 10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5'};
 const icon=k=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="'+(paths[k]||paths.box)+'"/></svg>',btn=(t,fn,cls='')=>'<button type="button" class="btn '+cls+'" onclick="'+esc(fn)+'">'+t+'</button>',chip=(t,c='')=>'<span class="chip '+c+'"><i class="dot"></i>'+esc(t)+'</span>',txtbtn=(t,fn)=>btn(t,fn,'link'),empty=t=>'<div class="empty">'+esc(t)+'</div>',sec=(t,b)=>'<section class="section"><h3>'+t+'</h3>'+b+'</section>',note=(t,w=false)=>'<div class="notice '+(w?'warn':'')+'">'+t+'</div>',ico=(g)=>g?.img?'<img class="gameicon" alt="" src="'+esc(g.img)+'">':'<span class="gameicon">'+esc((g?.name||'GO').split(' ').map(s=>s[0]).join('').slice(0,2))+'</span>';
 const table=(hs,rs)=>rs.length?'<div class="tbl"><table><thead><tr>'+hs.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rs.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':empty('暂无符合条件的记录');
-const P=['SK / SK Lite','Ranglive','DT'],CN=['印度','巴基斯坦','孟加拉','阿联酋','美国'],REG={'印度':['马哈拉施特拉邦','卡纳塔克邦','泰米尔纳德邦','德里'],'巴基斯坦':['旁遮普省','信德省'],'孟加拉':['达卡专区'],'阿联酋':['迪拜'],'美国':['加利福尼亚州']},MOD=['游戏中心','直播间中奖播报','直播间游戏 Banner','Party 页游戏模块','游戏消息推送','Task 列表','铲子房','游戏排行榜','积分商城','短剧播放器底部','直播间 Feed 游戏广告','社区顶部游戏入口'],mods=p=>p===P[2]?MOD.filter((_,i)=>![3,4,8].includes(i)):MOD.slice(0,10);
+const P=['SK','SK Lite','Ranglive','DT'],CN=['印度','巴基斯坦','孟加拉','阿联酋','美国'],REG={'印度':['马哈拉施特拉邦','卡纳塔克邦','泰米尔纳德邦','德里'],'巴基斯坦':['旁遮普省','信德省'],'孟加拉':['达卡专区'],'阿联酋':['迪拜'],'美国':['加利福尼亚州']},MOD=['游戏中心','直播间中奖播报','直播间游戏 Banner','Party 页游戏模块','游戏消息推送','Task 列表','铲子房','游戏排行榜','积分商城','短剧播放器底部','直播间 Feed 游戏广告','社区顶部游戏入口'],mods=p=>p==='DT'?MOD.filter((_,i)=>![3,4,8].includes(i)):MOD.slice(0,10);
 const A={msg:'游戏系统消息',wa:'WhatsApp',free:'免费投注',eagle:'飞鹰图',triple:'三倍积分'},SC=['全部用户','新注册未玩','沉默但 App 活跃'],KEY='game_ops_suite_local_v3.0',NAMES={overview:'运营总览',games:'游戏配置',groups:'人群管理',gates:'游戏入口管理',plans:'运营计划',points:'积分管理',logs:'执行记录'};
 const AUDIENCE_PERIODS=[12,6,3,1];
 const LEGACY_DROP_SCENE='游戏降频';
@@ -383,7 +383,7 @@ const AUDIENCE_PRESETS={
 const ALL_STATS_GAMES='全部游戏';
 const groupspec=()=>({source:'条件筛选',country:'全部',product:'全部',scene:SC[0],period:'',minPay:0,minBeans:0,uids:'',basis:'当前游戏'});
 const users=Array.from({length:180},(_,i)=>{
- const country=CN[(i*7%13)%5],base=i%6,product=P[(i%10<6)?0:i%10<8?1:2];
+ const country=CN[(i*7%13)%5],base=i%6,product=P[i%10<4?0:i%10<6?1:i%10<8?2:3];
  const pay=base===0?0:(i*7%120)+1,age=3+i*7%250;
  return {id:String(710001+i),country,region:REG[country][Math.floor(i/3)%REG[country].length],product,lv:1+i*13%70,pay,age,app:i%8===0?35:i%12,base,i,recharges:simRecharges(pay,age,i)};
 });
@@ -610,14 +610,14 @@ function seedConfigExamples(){
    examples.push(p);
  }
  const filters=(period,login,play,minPay=0,minBeans=0)=>({period,behavior:{login,play,registered:''},minPay,minBeans});
- example('message-reward',11,'msg',true,'活跃用户回馈',{...filters(3,'active','played',10,50000),product:[P[0],P[1]],country:CN.slice(0,3)},
+ example('message-reward',11,'msg',true,'活跃用户回馈',{...filters(3,'active','played',10,50000),product:['SK','SK Lite','Ranglive'],country:CN.slice(0,3)},
    {title:'A Gift for You!',body:'Your 5 Free Bets are ready. Open TeenPatti to use them within 48 hours.',cta:'Open Game'});
- example('message',82,'msg',false,'上线推广',{...filters(1,'active',''),product:[P[0]],country:CN.slice(0,2)},
+ example('message',82,'msg',false,'上线推广',{...filters(1,'active',''),product:['SK'],country:CN.slice(0,2)},
    {title:'Discover Caravan 21',body:'Caravan 21 is here. Enjoy your first round!',cta:'Explore Now',expiry:24});
  example('wa-reward',11,'wa',true,'定向回归礼',{source:'UID 名单',uids:'UID\n710002\n710003\n710005\n710006\n710008\n710008\n710012',uidFile:'TeenPatti_recall.csv'},
    {tier:10000,priority:1});
  example('wa',11,'wa',false,'用户召回',{...filters(1,'active','unplayed'),country:CN.slice(0,3)},{priority:2});
- example('eagle-reward',11,'eagle',true,'飞鹰图赠礼',{...filters(6,'','played',20,100000),statsGameId:ALL_STATS_GAMES,product:[P[0]],country:CN.slice(0,3)},{priority:3});
+ example('eagle-reward',11,'eagle',true,'飞鹰图赠礼',{...filters(6,'','played',20,100000),statsGameId:ALL_STATS_GAMES,product:['SK Lite'],country:CN.slice(0,3)},{priority:3});
  example('eagle',12,'eagle',false,'回归提醒',{...filters(1,'inactive','unplayed'),country:CN.slice(0,3)},{priority:4});
  // Preserve old records and their IDs. Only complete the two original, untouched built-in presets.
  for(const p of examples){
@@ -679,7 +679,7 @@ function plansTable(ps){
    statusChip(p.status),txtbtn('查看配置',pDetail(p.id))
  ]));
 }
-function gameList(){let rs=S.games.filter(g=>g.name.toLowerCase().includes(filterText.toLowerCase())&&(filterState==='全部'||g.on===(filterState==='已开放')));return heading('游戏配置','按游戏维护基础资料、展示入口、可见规则和关联计划。',btn('＋ 新建游戏','editGame()','primary'))+'<section class="panel">'+searchbar('搜索游戏名称',['全部','已开放','未开放'])+table(['游戏','产品范围','开放人群','展示状态','关联计划','操作'],rs.map(g=>['<div class="celltitle">'+ico(g)+'<div><b>'+esc(g.name)+'</b><small>ID '+g.id+' · '+esc(g.tag)+'</small></div></div>',esc(g.products.join(' / ')),esc(g.mode)+'<small>规则命中 '+users.filter(u=>!why(g,u,false)).length+' 人</small>',statusChip(g.on?'已开放':'未开放')+'<small>Party Banner '+(g.banner?'已开':'已关')+'</small>',String(S.plans.filter(p=>p.gid===g.id||p.rotate.includes(g.id)).length),txtbtn('编辑','editGame('+g.id+')')+txtbtn('运营','chooseOperation('+g.id+')')+txtbtn('记录','gamePlans('+g.id+')')]))+'</section>'}
+function gameList(){let rs=S.games.filter(g=>g.name.toLowerCase().includes(filterText.toLowerCase())&&(filterState==='全部'||g.on===(filterState==='已开放')));return heading('游戏配置','按游戏维护基础资料、展示入口、可见规则和关联计划。',btn('＋ 新建游戏','editGame()','primary'))+'<section class="panel">'+searchbar('搜索游戏名称',['全部','已开放','未开放'])+table(['游戏','产品范围','开放人群','展示状态','关联计划','操作'],rs.map(g=>['<div class="celltitle">'+ico(g)+'<div><b>'+esc(g.name)+'</b><small>ID '+g.id+' · '+esc(g.tag)+'</small></div></div>',esc(g.products.join('、')),esc(g.mode)+'<small>规则命中 '+users.filter(u=>!why(g,u,false)).length+' 人</small>',statusChip(g.on?'已开放':'未开放')+'<small>Party Banner '+(g.banner?'已开':'已关')+'</small>',String(S.plans.filter(p=>p.gid===g.id||p.rotate.includes(g.id)).length),txtbtn('编辑','editGame('+g.id+')')+txtbtn('运营','chooseOperation('+g.id+')')+txtbtn('记录','gamePlans('+g.id+')')]))+'</section>'}
 function searchbar(ph,opts){return '<div class="bar"><input aria-label="'+ph+'" placeholder="'+ph+'" value="'+esc(filterText)+'" onchange="filterText=this.value;render()"><select aria-label="状态" onchange="filterState=this.value;render()">'+options(opts,filterState)+'</select></div>'}
 function planList(){return heading('运营计划','为已上线或待开放游戏配置人群、动作和执行时间。',btn('＋ 新建运营计划','newPlan()','primary'))+'<section class="panel">'+searchbar('搜索计划或游戏',['全部',...planStates])+plansTable(S.plans.filter(p=>(p.name+' '+planGameName(p)).toLowerCase().includes(filterText.toLowerCase())&&(filterState==='全部'||p.status===filterState)))+'</section>'}
 function groupList(){return heading('人群管理','人群规则可同时用于游戏开放和运营计划。引用时复制规则，计划执行时冻结本批 UID。',btn('＋ 新建人群',"editGroup()",'primary'))+'<div class="panel"><div class="panelhead"><h2>可复用人群</h2>'+txtbtn('下载演示用户名单','sampleUsers()')+'</div>'+table(['人群名称','选人方式','参考游戏','当前命中','操作'],S.groups.map((r,i)=>[esc(r.name),esc(r.aud.source),esc(getG(r.gid).name),users.filter(u=>matches(u,r.aud,getG(r.gid))).length+' 人',txtbtn('编辑','editGroup('+i+')')]))+'</div>'}
@@ -1758,7 +1758,8 @@ function geoLists(){
 const overviewStart = Date.UTC(2026, 10, 1);
 const overviewLast = Date.UTC(2026, 10, 23);
 const overviewFilters = {start:date(overviewStart), end:date(overviewLast), product:'', country:''};
-const overviewProducts = [60,22,18];
+// Demo allocation only. The two SK products preserve their previous combined share.
+const overviewProducts = P.map(name=>({'SK':40,'SK Lite':20,'Ranglive':22,'DT':18})[name]);
 const overviewCountries = [53,26,12,6,3];
 const overviewGames = [
   {id:11, profit:21860, priorProfit:25400, share:.42, users:5605, priorUsers:6200},
@@ -2306,6 +2307,32 @@ function savePool(){
  closeD();render();toast('积分抽奖配置已保存');
 }
 
+// A persisted combined selection covered both products. Keep its scope and frozen UID lists.
+function splitLegacyProducts(){
+ const legacy='SK / SK Lite';
+ let changed=false;
+ function expand(obj,field){
+   const choice=obj?.[field];
+   if(choice!==legacy&&!(Array.isArray(choice)&&choice.includes(legacy)))return;
+   obj[field]=[...new Set([choice].flat().flatMap(x=>x===legacy?['SK','SK Lite']:[x]))];
+   changed=true;
+ }
+ for(const game of S.games){
+   const cached=game.visibilityPreview;
+   const current=cached&&cached.signature===gameCriteria(game);
+   expand(game,'products');
+   expand(game.aud,'product');
+   if(current)cached.signature=gameCriteria(game);
+ }
+ for(const rec of [...S.plans,...S.groups])expand(rec.aud,'product');
+ if(S.entryLinks?.[legacy]){
+   for(const key of ['SK','SK Lite'])S.entryLinks[key]={...S.entryLinks[legacy],...S.entryLinks[key]};
+   delete S.entryLinks[legacy];
+   changed=true;
+ }
+ return changed;
+}
+const productsSplit=splitLegacyProducts();
 const legacyRelease = S.games.some(g => Object.hasOwn(g, 'releaseAt'));
 if (legacyRelease) for (const g of S.games) delete g.releaseAt;
 const planStatesUpdated = normalizePlanStates();
@@ -2316,7 +2343,7 @@ for(const {aud} of [...S.games,...S.plans,...S.groups]){
    rechargePeriodsUpdated=true;
  }
 }
-if (initMallCatalog() || legacyRelease || planStatesUpdated || rechargePeriodsUpdated) persist();
+if (initMallCatalog() || productsSplit || legacyRelease || planStatesUpdated || rechargePeriodsUpdated) persist();
 if(fresh){let a=groupspec();a.minPay=0.01;a.period=AUDIENCE_PERIODS[0];S.groups.push({name:'近12个月实充用户',gid:11,aud:a});let b=groupspec();b.scene='沉默但 App 活跃';b.period=1;S.groups.push({name:'App 活跃的游戏沉默用户',gid:12,aud:b});initSeeds()}else{const seeded=seedConfigExamples();engine();if(seeded)persist()}
 window.addEventListener('hashchange',syncEntryRoute);
 syncEntryRoute();
